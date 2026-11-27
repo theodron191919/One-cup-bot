@@ -207,6 +207,7 @@ async function create(i, key) {
     flags: 32768,
     components: [
       { type: 17, accent_color: 3447003, components: [
+        { type: 12, items: [{ media: { url: "https://cdn.discordapp.com/attachments/1571602084019703860/1575930092008513607/USMS_Banner_Support.png?ex=6b0b12c5&is=6b09c145&hm=8adae4bb2e2da70174e9a24a374a1fde493cffecd07657640e5dd84089fcaac0" } }] },
         { type: 9, components: [{ type: 10, content: "> <:bell:1572431998578987129> Hello! *You’ve opened a ticket. Our staff will be with you very shortly to assist you. They’ve already been pinged, so please **Do Not** ping staff, or else your ticket will be closed.*" }], accessory: { style: 2, type: 2, label: "Close Ticket", emoji: { id: "1565517444842266765", name: "exclemation", animated: false }, custom_id: IDS.closeTop } },
         { type: 14, spacing: 2 },
         { type: 10, content: FENCE + reason + FENCE },
@@ -227,7 +228,7 @@ const PANEL = {
   components: [{
     type: 17, accent_color: 3447003,
     components: [
-      { type: 12, items: [{ media: { url: "https://cdn.discordapp.com/attachments/1571602084019703860/1572441493380010095/photo-output.png?ex=6afe61c2&is=6afd1042&hm=124c8e919ca4bb4365bf2d4096152dd3d5ddf279940d3f858d4facf8eddaeb37&" } }] },
+      { type: 12, items: [{ media: { url: "https://cdn.discordapp.com/attachments/1571602084019703860/1575930092008513607/USMS_Banner_Support.png?ex=6b0b12c5&is=6b09c145&hm=8adae4bb2e2da70174e9a24a374a1fde493cffecd07657640e5dd84089fcaac0" } }] },
       { type: 14, spacing: 2 },
       { type: 9, components: [{ type: 10, content: "> *<:planet:1572432002844594300> Hello, and welcome to the support channel. Below are the buttons you can use to open a support ticket. Be sure to check the FAQs before opening a ticket. Pinging staff will result in a ticket closure. <:flowarrow:1572431990387642418>*" }], accessory: { style: 2, type: 2, label: "FAQs", emoji: { id: "1572432008167166024", name: "question", animated: false }, custom_id: IDS.faq, disabled: true } },
       { type: 14, spacing: 2 },
