@@ -203,7 +203,7 @@ async function create(i, key) {
   const slug = i.user.username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 70) || "member";
   const ch = await i.guild.channels.create({ name: "ticket-" + slug, type: ChannelType.GuildText, parent: c.id, topic: topicFor({ opener: i.user.id, claimed: "", closeAt: 0, closedAt: 0 }), permissionOverwrites: overwrites, reason: "Ticket opened by " + i.user.tag });
   await ch.send({ content: c.roles.map(id => "<@&" + id + ">").join(" ") + " " + i.user.toString(), allowedMentions: { roles: c.roles, users: [i.user.id] } });
-  await ch.send({ flags: 32768, components: [{ type: 12, items: [{ media: { url: "https://cdn.discordapp.com/attachments/1571602084019703860/1575930092008513607/USMS_Banner_Support.png?ex=6b0b12c5&is=6b09c145&hm=8adae4bb2e2da70174e9a24a374a1fde493cffecd07657640e5dd84089fcaac0" } }] }).catch(err => console.error("[TroupeBot] Ticket gallery send failed:", err));
+  await ch.send({ flags: 32768, components: [{ type: 12, items: [{ media: { url: "https://cdn.discordapp.com/attachments/1571602084019703860/1575930092008513607/USMS_Banner_Support.png?ex=6b0b12c5&is=6b09c145&hm=8adae4bb2e2da70174e9a24a374a1fde493cffecd07657640e5dd84089fcaac0" } }] }] }).catch(err => console.error("[TroupeBot] Ticket gallery send failed:", err));
   await ch.send({
     flags: 32768,
     components: [
