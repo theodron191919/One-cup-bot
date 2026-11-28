@@ -224,21 +224,106 @@ async function create(i, key) {
   await i.reply({ content: "Ticket created: " + ch.toString(), ephemeral: true });
 }
 const PANEL = {
-  flags: 32768,
-  components: [{
-    type: 17, accent_color: 3447003,
-    components: [
-      { type: 12, items: [{ media: { url: "https://cdn.discordapp.com/attachments/1571602084019703860/1575930092008513607/USMS_Banner_Support.png?ex=6b0b12c5&is=6b09c145&hm=8adae4bb2e2da70174e9a24a374a1fde493cffecd07657640e5dd84089fcaac0" } }] },
-      { type: 14, spacing: 2 },
-      { type: 9, components: [{ type: 10, content: "> *<:planet:1572432002844594300> Hello, and welcome to the support channel. Below are the buttons you can use to open a support ticket. Be sure to check the FAQs before opening a ticket. Pinging staff will result in a ticket closure. <:flowarrow:1572431990387642418>*" }], accessory: { style: 2, type: 2, label: "FAQs", emoji: { id: "1572432008167166024", name: "question", animated: false }, custom_id: IDS.faq, disabled: true } },
-      { type: 14, spacing: 2 },
-      { type: 1, components: [{ type: 3, options: [
-        { label: "General Support", value: "8lrL2UV1fA", description: "For general inquiries", emoji: { id: "1572432002844594300", name: "planet", animated: false } },
-        { label: "Internal Affairs", value: "1HiIfgwFH5", description: "To report USMS members", emoji: { id: "1572431993407541288", name: "shield", animated: false } },
-        { label: "Leadership support", value: "YV8LIdkDjq", description: "Only for URGENT matters", emoji: { id: "1572431987724132475", name: "wrench", animated: false } }
-      ], placeholder: "Select a ticket type", custom_id: IDS.panel, min_values: 1, max_values: 1 }] }
-    ]
-  }]
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "accent_color": 3447003,
+      "components": [
+        {
+          "type": 12,
+          "items": [
+            {
+              "media": {
+                "url": "https://cdn.discordapp.com/attachments/1571602084019703860/1575930092008513607/USMS_Banner_Support.png?ex=6b0b12c5&is=6b09c145&hm=8adae4bb2e2da70174e9a24a374a1fde493cffecd07657640e5dd84089fcaac0&"
+              }
+            }
+          ]
+        },
+        {
+          "type": 14,
+          "spacing": 2
+        },
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "> *<:planet:1572432002844594300> Hello, and welcome to the support channel. Below are the buttons you can use to open a support ticket. Be sure to check the FAQs before opening a ticket. Pinging staff will result in a ticket closure. <:flowarrow:1572431990387642418>*"
+            }
+          ],
+          "accessory": {
+            "style": 2,
+            "type": 2,
+            "label": "FAQs",
+            "emoji": {
+              "id": "1572432008167166024",
+              "name": "question",
+              "animated": false
+            },
+            "custom_id": "p_370300563608309765",
+            "disabled": true,
+            "flow": {
+              "actions": [
+                {
+                  "type": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": 14,
+          "spacing": 2
+        },
+        {
+          "type": 1,
+          "components": [
+            {
+              "type": 3,
+              "custom_id": "p_370301032976093193",
+              "options": [
+                {
+                  "label": "General Support",
+                  "value": "8lrL2UV1fA",
+                  "description": "For general inquiries",
+                  "emoji": {
+                    "id": "1572432002844594300",
+                    "name": "planet",
+                    "animated": false
+                  }
+                },
+                {
+                  "label": "Internal Affairs",
+                  "value": "1HiIfgwFH5",
+                  "description": "To report USMS members",
+                  "emoji": {
+                    "id": "1572431993407541288",
+                    "name": "shield",
+                    "animated": false
+                  }
+                },
+                {
+                  "label": "Leadership support",
+                  "value": "YV8LIdkDjq",
+                  "description": "Only for URGENT matters",
+                  "emoji": {
+                    "id": "1572431987724132475",
+                    "name": "wrench",
+                    "animated": false
+                  }
+                }
+              ],
+              "placeholder": "Select a ticket type",
+              "min_values": 1,
+              "max_values": 1,
+              "flows": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
 };
 async function sendPanel(client) {
   const ch = await client.channels.fetch(PANEL_CHANNEL).catch(() => null);
