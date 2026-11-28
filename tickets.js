@@ -262,14 +262,7 @@ const PANEL = {
               "animated": false
             },
             "custom_id": "p_370300563608309765",
-            "disabled": true,
-            "flow": {
-              "actions": [
-                {
-                  "type": 0
-                }
-              ]
-            }
+            "disabled": true
           }
         },
         {
